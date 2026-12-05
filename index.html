@@ -20,7 +20,6 @@
 <body>
 <div class="wrap">
   <h1>Markdown Notes App</h1>
-
   {% if edit_note %}
   <form action="/edit/{{ edit_note.id }}" method="POST">
     <h3>Edit note</h3>
@@ -37,7 +36,10 @@
     <button type="submit">Add note</button>
   </form>
   {% endif %}
-
+  <div class="preview">
+    <h3>Live Preview</h3>
+    <div id="live"></div>
+  </div>
   {% if preview %}
   <div class="preview">
     <h3>Preview: {{ preview_title }}</h3>
@@ -60,4 +62,12 @@
   {% endfor %}
 </div>
 </body>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  const box = document.querySelector("textarea[name=content]");
+  const live = document.getElementById("live");
+  const show = () => live.innerHTML = marked.parse(box.value);
+  box.addEventListener("input", show);
+  show();
+</script>
 </html>
