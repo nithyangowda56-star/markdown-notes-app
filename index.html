@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown Notes App</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f3f5f7; margin:0; color:#1d2733; }
+  .wrap { max-width:760px; margin:0 auto; padding:30px 20px; }
+  form, .note, .preview { background:#fff; border:1px solid #dde3ea; border-radius:6px; padding:16px; margin-bottom:16px; }
+  input[type=text], textarea { width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border:1px solid #ccd3db; border-radius:4px; font:inherit; }
+  textarea { min-height:110px; }
+  button { padding:8px 16px; border:0; border-radius:4px; background:#2f6f8f; color:#fff; cursor:pointer; }
+  .actions a { margin-right:14px; color:#2f6f8f; text-decoration:none; }
+  .actions a.delete { color:#b3412f; }
+  .note p { white-space:pre-wrap; color:#555; }
+  .preview { border-left:4px solid #2f6f8f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Markdown Notes App</h1>
+
+  {% if edit_note %}
+  <form action="/edit/{{ edit_note.id }}" method="POST">
+    <h3>Edit note</h3>
+    <input type="text" name="title" value="{{ edit_note.title }}" required>
+    <textarea name="content">{{ edit_note.content }}</textarea>
+    <button type="submit">Save changes</button>
+    <a href="/">Cancel</a>
+  </form>
+  {% else %}
+  <form action="/add" method="POST">
+    <h3>New note</h3>
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Write your note (Markdown supported)"></textarea>
+    <button type="submit">Add note</button>
+  </form>
+  {% endif %}
+
+  {% if preview %}
+  <div class="preview">
+    <h3>Preview: {{ preview_title }}</h3>
+    {{ preview }}
+  </div>
+  {% endif %}
+
+  {% for note in notes %}
+  <div class="note">
+    <h3>{{ note.title }}</h3>
+    <p>{{ note.content }}</p>
+    <div class="actions">
+      <a href="/preview/{{ note.id }}">Preview</a>
+      <a href="/edit/{{ note.id }}">Edit</a>
+      <a class="delete" href="/delete/{{ note.id }}">Delete</a>
+    </div>
+  </div>
+  {% else %}
+  <p>No notes yet. Add your first note above.</p>
+  {% endfor %}
+</div>
+</body>
+</html>
